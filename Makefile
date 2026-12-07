@@ -56,7 +56,7 @@ modsync: ## Run go mod tidy && vendor.
 helm-test: ## Run the helm-unittest suites in deploy/kubernetes/tests (needs the `unittest` helm plugin).
 	helm unittest --strict deploy/kubernetes
 
-HELM_DOCS_VERSION := 1.11.0
+HELM_DOCS_VERSION := 1.15.1
 
 .PHONY: helm-docs
 helm-docs: ## Regenerate deploy/kubernetes/README.md from values.yaml comments (same invocation as scripts/release.py).
