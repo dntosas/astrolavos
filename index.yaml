@@ -2,6 +2,32 @@ apiVersion: v1
 entries:
   astrolavos:
   - apiVersion: v2
+    appVersion: 1.5.2
+    created: "2026-12-07T08:52:09.201172259Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.41.0
+    description: A Helm Chart for deploying Astrolavos Latency Measuring Tool
+    digest: c69cf2ad2cdabc52097ca9022d9f4ed989e3528f3da51292a6696255aabe6a68
+    home: https://github.com/dntosas/astrolavos
+    keywords:
+    - astrolavos
+    - latency
+    - httptrace
+    - kubernetes
+    maintainers:
+    - name: Jim Ntosas
+    - name: Andreas Strikos
+    name: astrolavos
+    sources:
+    - https://github.com/dntosas/astrolavos
+    urls:
+    - https://github.com/dntosas/astrolavos/releases/download/astrolavos-1.5.2/astrolavos-1.5.2.tgz
+    version: 1.5.2
+  - apiVersion: v2
     appVersion: 1.5.1
     created: "2026-10-22T06:04:52.460456041Z"
     dependencies:
@@ -808,4 +834,4 @@ entries:
     urls:
     - https://github.com/dntosas/astrolavos/releases/download/astrolavos-0.1.0/astrolavos-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-22T06:04:52.46078605Z"
+generated: "2026-12-07T08:52:09.201289987Z"
