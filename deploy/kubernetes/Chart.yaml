@@ -12,8 +12,8 @@ maintainers:
 name: astrolavos
 sources:
 - https://github.com/dntosas/astrolavos
-version: 1.5.1
-appVersion: "1.5.1"
+version: 1.5.2
+appVersion: "1.5.2"
 dependencies:
 - name: common
   repository: "https://charts.bitnami.com/bitnami"
