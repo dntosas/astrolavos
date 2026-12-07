@@ -7,8 +7,12 @@ linters:
     - misspell
     - revive
     - unconvert
+    - wsl_v5
   disable:
     - godox
     - lll
     - depguard
     - mnd
+    # deprecated; replaced by wsl_v5 (enabled above) and gomodguard_v2 (part of `fast`)
+    - wsl
+    - gomodguard

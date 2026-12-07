@@ -37,6 +37,7 @@ func (h *HTTPTrace) probe(ctx context.Context) {
 		defer cancel()
 
 		var traceErr error
+
 		t, traceErr = h.trace(attemptCtx)
 
 		return traceErr

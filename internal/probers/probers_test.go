@@ -178,6 +178,7 @@ func TestProber_RunCancelledContext(t *testing.T) {
 
 	// Should return quickly without hanging
 	done := make(chan struct{})
+
 	go func() {
 		h.Run(ctx)
 		close(done)
