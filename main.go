@@ -52,6 +52,7 @@ func initLogging(logLevel string) {
 	l, err := log.ParseLevel(logLevel)
 	if err != nil {
 		log.WithError(err).Warnf("Invalid log level %q, defaulting to INFO", logLevel)
+
 		l = log.InfoLevel
 	}
 
