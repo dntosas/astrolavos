@@ -1,12 +1,7 @@
 COMMIT = $(shell git log --pretty=format:'%h' -n 1)
 VERSION = $(shell git describe --abbrev=0 --exact-match || echo development)
 PROJECT = "astrolavos"
-USER = $(shell id -u)
-GROUP = $(shell id -g)
 GOBUILD_OPTS = -ldflags="-s -w -X main.Version=${VERSION} -X main.CommitHash=${COMMIT}"
-GO_IMAGE = "golang:1.27-alpine"
-GO_IMAGE_CI = "golangci/golangci-lint:v2.14.0"
-DISTROLESS_IMAGE = "gcr.io/distroless/static:nonroot"
 IMAGE_TAG_BASE ?= "ghcr.io/dntosas/${PROJECT}"
 
 ##@ General
@@ -30,12 +25,8 @@ lint: ## Run golangci-lint against code.
 	golangci-lint run --timeout 5m --modules-download-mode=vendor --build-tags integration
 
 .PHONY: test
-test:
+test: ## Run go tests with the race detector and coverage.
 	go test -mod=vendor `go list ./... ` -race -coverprofile cover.out
-
-.PHONY: envtest
-envtest: ## Run go tests against code.
-	KUBEBUILDER_ASSETS="$(shell $(ENVTEST) use $(ENVTEST_K8S_VERSION) -p path)" go test -v -mod=vendor `go list ./...` -coverprofile cover.out
 
 .PHONY: vulncheck
 vulncheck: ## Report known vulnerabilities reachable from the code (needs network for the vuln DB).
@@ -76,8 +67,8 @@ run: ## Run astrolavos from local
 	go run -mod=vendor *.go -config-path ./examples/
 
 .PHONY: docker-build
-docker-build: build ## Build docker image
-	docker build -t ${IMAGE_TAG_BASE}:${VERSION} --no-cache .
+docker-build: build ## Build docker image (linux/amd64, from the binary `make build` writes to bin/)
+	docker build --platform linux/amd64 -f Dockerfile -t ${IMAGE_TAG_BASE}:${VERSION} --no-cache bin
 
 .PHONY: docker-push
 docker-push: ## Push docker image
