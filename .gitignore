@@ -7,6 +7,10 @@
 # Output of the go coverage tool, specifically when used with LiteIDE
 *.out
 
+# Python bytecode (scripts/release.py)
+__pycache__/
+*.pyc
+
 # Vim
 *.swp
 *.swo
