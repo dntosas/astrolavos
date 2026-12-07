@@ -31,7 +31,7 @@ scripts/                        # release.py (version bump + tag), dispatch-and-
 | Config        | YAML + Viper (env prefix `ASTROLAVOS_`)                      |
 | Logging       | logrus (JSON structured)                                      |
 | Metrics       | prometheus/client_golang (scrape + push gateway)              |
-| Linting       | golangci-lint v2.14.0 (gosec, gocritic, misspell, revive)    |
+| Linting       | golangci-lint v2.15.0 (gosec, gocritic, misspell, revive)    |
 | Container     | Distroless static (`gcr.io/distroless/static:nonroot`)        |
 | Release       | GoReleaser (linux/amd64 + arm64, GHCR multi-arch manifests)  |
 | Helm          | Chart released in lockstep with the app, Bitnami common dependency |
@@ -82,7 +82,7 @@ make e2e ASTROLAVOS_VERSION=v1.0.0
 ## Code Style and Conventions
 
 - **Go fmt** is the only formatter. No additional style tools.
-- **golangci-lint v2** config lives in `.golangci.yml`. Enabled: `gosec`, `gocritic`, `misspell`, `revive`, `unconvert`. Disabled: `godox`, `lll`, `depguard`, `mnd`.
+- **golangci-lint v2** config lives in `.golangci.yml`. Enabled: `gosec`, `gocritic`, `misspell`, `revive`, `unconvert`, `wsl_v5`. Disabled: `godox`, `lll`, `depguard`, `mnd`, plus the deprecated `wsl` and `gomodguard` (superseded by `wsl_v5` and `gomodguard_v2`).
 - Use `//nolint:<linter>` with a justification comment when suppressing a lint.
 - All packages live under `internal/` — nothing is exported outside the module.
 - Prober implementations must satisfy the `probers.Prober` interface (`String()` + `Run(ctx)`).
@@ -129,8 +129,8 @@ The chart lives in `deploy/kubernetes/`. Key design decisions:
 # Regenerate Helm docs after values.yaml changes
 make helm-docs
 
-# Run the chart unit tests (helm-unittest plugin, pinned to v1.0.3 in CI)
-helm plugin install https://github.com/helm-unittest/helm-unittest.git --version v1.0.3
+# Run the chart unit tests (helm-unittest plugin, pinned to v1.3.0 in CI)
+helm plugin install https://github.com/helm-unittest/helm-unittest.git --version v1.3.0
 make helm-test
 ```
 
